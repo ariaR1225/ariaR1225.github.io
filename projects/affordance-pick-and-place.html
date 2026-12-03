@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Affordance-Based Pick and Place | Zhian (Aria) Ruan</title>
+    <meta name="description" content="Picking unseen objects from clutter with a fully convolutional grasp-affordance network on a simulated UR5.">
+    <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32x32.png?v=2">
+    <script>try{const t=localStorage.getItem("aria-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+    <link rel="stylesheet" href="../styles.css?v=21">
+  </head>
+  <body class="project-page">
+    <div class="page">
+      <header class="masthead">
+        <a class="brand" href="../index.html#top">Zhian (Aria) Ruan</a>
+        <nav class="nav" aria-label="Primary">
+          <a href="../index.html#research">Research</a>
+          <a href="../index.html#news">News</a>
+          <a href="../index.html#experience">Experience</a>
+          <a href="../index.html#skills">Skills</a>
+          <a href="../index.html#projects">Projects</a>
+          <a href="../index.html#service">Service</a>
+          <button class="theme-toggle" type="button" aria-label="Toggle color theme">☀</button>
+        </nav>
+      </header>
+
+      <main>
+        <a class="back-link" href="../index.html#projects">Back to projects</a>
+        <section class="project-hero">
+          <div>
+            <p class="eyebrow">Robotics · Robot perception · Grasp learning</p>
+            <h1>Affordance-Based Pick and Place</h1>
+            <p>Picking unseen objects out of clutter with a fully convolutional grasp-affordance network on a simulated UR5.</p>
+          </div>
+          <img src="../assets/proj_img/affordance_pnp.gif" alt="UR5 arm picking objects from a cluttered bin into a second bin">
+        </section>
+        <article class="project-body">
+          <p><strong>Stack:</strong> Python, PyTorch, PyBullet, OpenCV, imgaug · Stanford EE227 (Robot Perception)</p>
+
+          <h2>Highlights</h2>
+          <ul>
+            <li>Built a pick-and-place system that needs no object models or segmentation: a U-Net predicts a per-pixel grasp-success heatmap from a top-down RGB image, so grasps learned from local visual cues transfer to objects never seen in training</li>
+            <li>Handled gripper orientation by rotating the observation into 8 bins of 22.5° and running all of them as one batch, then executing the highest-scoring pixel and rotation</li>
+            <li>Hand-labeled grasp centers and angles on 60 images of 5 YCB objects, turned them into Gaussian heatmap targets, and trained with random translation and in-bin rotation augmentation (train / test loss 0.0012 / 0.0011)</li>
+            <li>Reached 86.7% grasp success on training objects and 70.0% on held-out novel objects</li>
+            <li>Added failed-grasp suppression for bin clearing: subtracting a Gaussian at each past failed grasp pushes the planner to the next-best candidate, cutting objects left after 25 attempts from 7 to 4</li>
+          </ul>
+
+          <h2>Bin clearing</h2>
+          <p>Successful picks from the 25-attempt bin-clearing run with failed-grasp suppression, at 8× speed. The first two picks and the failed attempts are cut.</p>
+          <video class="project-video" src="../assets/proj_img/affordance_pnp.mp4" poster="../assets/proj_img/affordance_pnp.gif" controls muted loop playsinline preload="metadata"></video>
+
+          <h2>Affordance maps</h2>
+          <p>Each tile pairs a rotated top-down view with the network's predicted grasp heatmap; the white marker is the grasp the robot executes.</p>
+          <div class="figure-grid">
+            <figure>
+              <img src="../assets/proj_img/affordance_seen.png" alt="Eight rotated views of a mustard bottle with predicted affordance maps" loading="lazy">
+              <figcaption>Training object (mustard bottle) across 8 rotations.</figcaption>
+            </figure>
+            <figure>
+              <img src="../assets/proj_img/affordance_novel.png" alt="Eight rotated views of a banana with predicted affordance maps" loading="lazy">
+              <figcaption>Novel object (banana), never seen in training.</figcaption>
+            </figure>
+            <figure>
+              <img src="../assets/proj_img/affordance_clutter.png" alt="Eight rotated views of a cluttered bin with predicted affordance maps" loading="lazy">
+              <figcaption>Cluttered bin: first grasp of a bin-clearing run.</figcaption>
+            </figure>
+            <figure>
+              <img class="pixelated" src="../assets/proj_img/affordance_train.png" alt="Training sample: input image, predicted affordance map, and ground-truth Gaussian target" loading="lazy">
+              <figcaption>Training sample: input, prediction, and Gaussian target.</figcaption>
+            </figure>
+          </div>
+        </article>
+      </main>
+
+      <footer class="footer">
+        <div class="footer-links">
+          <a href="../index.html#projects">Projects</a>
+          <a href="mailto:ariaruan@stanford.edu">Email</a>
+          <a href="https://github.com/ariaR1225">GitHub</a>
+        </div>
+      </footer>
+    </div>
+    <script src="../script.js?v=7"></script>
+  </body>
+</html>
