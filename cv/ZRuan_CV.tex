@@ -32,6 +32,8 @@
     \textbf{#1} & #2 \\
     \textit{#3} & \textit{#4}
   \end{tabularx}\par\vspace{0.3em}}
+% Project subheading inside a bullets list, flush with the entry text
+\newcommand{\subproj}[1]{\Needspace{3\baselineskip}\item[]\hspace*{-0.9em}\textbf{#1}}
 \newcommand{\me}{\textbf{Zhian Ruan}}
 \newcommand{\paper}[1]{\href{#1}{[Paper]}}
 
@@ -46,7 +48,7 @@
 
 \section{Education}
 \begin{block}
-\entry{Stanford University}{09/2026-now}{M.S. in Electrical Engineering, Advisor: Prof. Shuran Song}{}
+\entry{Stanford University}{09/2026-now}{M.S. in Electrical Engineering}{}
 \entry{Northwestern University}{09/2022-06/2025}{B.S. in Mechanical Engineering, Concentration in Robotics, Magna Cum Laude}{GPA 3.947/4.0}
 \end{block}
 
@@ -84,36 +86,39 @@ control into efficient, reliable, ready-to-deploy robotic systems for the real w
 \begin{block}
 \entry{Robotics and Embodied Artificial Intelligence Lab (REAL), Stanford University}{03/2026-now}{Advisor: Prof. Shuran Song}{Stanford, CA}
 \begin{bullets}
-  \item Built the contact-sensing pipeline for \href{https://pantact.github.io/}{PanTact}, synchronizing wearable
-        contact sensors with vision and pose tracking for robot-free whole-body demonstrations
+  \subproj{\href{https://pantact.github.io/}{PanTact}}
+  \item Built the contact-sensing pipeline, synchronizing wearable contact sensors with vision and pose tracking
+        for robot-free whole-body demonstrations
   \item Trained diffusion policies to predict whole-body contact goals and end-effector trajectories, and ran
         real-robot experiments evaluating contact-rich humanoid manipulation
+  \subproj{DepthTag}
   \item Optimized distributed time-of-flight (ToF) sensor placement using lazy greedy selection with
         mixed-integer linear programming (MILP) feasibility checks and pairwise swap refinement, maximizing
         range-weighted coverage while penalizing self-occlusion under sensor-count, spacing, and clearance constraints
   \item Designed a MuJoCo benchmark for the FR3 across 11 scenes and 220 evaluation tasks, comparing sensor
         counts, optimized versus random placements, and ToF versus RGB-D configurations using collision-free
         task success and perception/planning latency
+  \subproj{ForSe}
+  \item Trained a force-aware impedance policy with SAC (GRU over wrench history), steered by a few handheld
+        demonstrations to set contact stiffness under a frozen pose policy; raised Isaac Lab peg-insertion
+        success on a stiff, noisy plant from 2\% to 90\% without retraining
 \end{bullets}
 \entry{Design Automation of Intelligent Systems (IDEAS) Lab, Northwestern University}{06/2024-06/2025}{Advisor: Prof. Qi Zhu}{Evanston, IL}
 \begin{bullets}
-  \item LLM embodied-agent safety evaluation, inverse delayed RL, and quiet multi-agent planning
-\end{bullets}
-\entry{Neurorehabilitation and Neural Engineering Lab, Shirley Ryan AbilityLab}{06/2023-08/2023}{Advisor: Dr. Jos\'e L. Pons}{Chicago, IL}
-\begin{bullets}
-  \item Transparency control for a lower-limb exoskeleton, later part of a \href{https://www.science.org/doi/10.1126/scirobotics.adz9628}{Science Robotics paper}
-\end{bullets}
-\entry{Center for Robotics and Biosystems, Northwestern University}{03/2023-08/2023}{Advisor: Prof. Malcolm MacIver}{Evanston, IL}
-\begin{bullets}
-  \item 4\,m/s embedded line-following robot with PID control and a Wi-Fi command link
-\end{bullets}
-\entry{Center for Bionics, Shirley Ryan AbilityLab}{08/2022-06/2023}{Advisor: Dr. R. James Cotton}{Chicago, IL}
-\begin{bullets}
-  \item Gait analysis from EMG muscle synergies via non-negative matrix factorization
-\end{bullets}
-\entry{Human Dynamics and Controls Lab, University of Illinois Urbana-Champaign}{07/2021-07/2022}{Advisor: Prof. Elizabeth T. Hsiao-Wecksler}{Urbana, IL}
-\begin{bullets}
-  \item EMG database and quantitative measures of abnormal muscle behavior in MATLAB
+  \subproj{\href{https://arxiv.org/abs/2510.12985}{SENTINEL}} \textit{(co-advised by Prof.~Manling Li)}
+  \item Built a formal framework for evaluating the safety of LLM-based embodied agents at three levels:
+        natural-language safety rules translated into LTL, plans verified against LTL before execution, and
+        execution trajectories merged into a computation tree and model-checked in CTL
+  \item Implemented the evaluation pipeline in VirtualHome and AI2-THOR, covering prompt generation, trajectory
+        extraction, safety-constraint parsing, and model checking, and benchmarked state-of-the-art LLMs and VLMs
+        on 90+ long-horizon tasks
+  \subproj{\href{https://arxiv.org/abs/2412.02931}{IDRL}: Inverse Delayed Reinforcement Learning}
+  \item Co-developed an off-policy adversarial IRL method that recovers expert policies from augmented delayed
+        observations; ran 300+ MuJoCo experiments across 5-, 10-, and 25-step delays against AIRL,
+        Discriminator-Actor-Critic, and behavior cloning
+  \subproj{Quiet MAS}
+  \item Co-built a multi-agent system for task allocation and collaboration, modeled as a decentralized POMDP under
+        minimal communication and observation, and wrote its planning and decision-making codebase
 \end{bullets}
 \end{block}
 
@@ -153,6 +158,13 @@ Tesla Power Electronics, software automation (01/2024-05/2024)
 \Needspace{9\baselineskip}
 \section{Selected Projects}
 \begin{block}
+\entry{Affordance-Based Pick and Place of Unseen Objects}{11/2026-12/2026}{Stanford EE227, Robot Perception}{}
+\begin{bullets}
+  \item Trained a fully convolutional U-Net grasp-affordance model over 8 rotation bins on 60 hand-labeled images,
+        reaching 86.7\% grasp success on training objects and 70.0\% on novel objects for a simulated UR5
+  \item Added Gaussian failed-grasp suppression for bin clearing: 7 to 4 objects left after 25 attempts
+\end{bullets}
+
 \entry{Robotic Dexterity Hand, Embedded Control Software}{01/2025-06/2025}{Advisor: Prof. Kevin Lynch, HAND ERC}{}
 \begin{bullets}
   \item Led control software for an 8-DOF tendon-driven hand (20-student team): SPI Hall-effect sensing and CAN
@@ -160,13 +172,6 @@ Tesla Power Electronics, software automation (01/2024-05/2024)
   \item Built motion-control libraries with forward/inverse kinematics and null-space optimization, reaching
         $<$2\,mm positioning accuracy, $<$0.05\,s force settling time, and 10\,Hz position bandwidth on series-elastic actuators
   \item Created a MediaPipe hand-tracking teleoperation GUI with ROS 2 and a URDF digital twin in RViz
-\end{bullets}
-
-\entry{Affordance-Based Pick and Place of Unseen Objects}{11/2026-12/2026}{Stanford EE227, Robot Perception}{}
-\begin{bullets}
-  \item Trained a fully convolutional U-Net grasp-affordance model over 8 rotation bins on 60 hand-labeled images,
-        reaching 86.7\% grasp success on training objects and 70.0\% on novel objects for a simulated UR5
-  \item Added Gaussian failed-grasp suppression for bin clearing: 7 to 4 objects left after 25 attempts
 \end{bullets}
 
 
